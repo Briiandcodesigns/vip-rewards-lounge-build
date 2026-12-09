@@ -16,6 +16,7 @@ export const auth = betterAuth({
     minPasswordLength: 8,
   },
   trustedOrigins: [
+    'https://brii-and-co-rewards-lounge.vercel.app',
     ...(process.env.NODE_ENV === 'development'
       ? [
           'http://localhost:3000',
