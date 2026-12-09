@@ -15,6 +15,12 @@ export const auth = betterAuth({
     autoSignIn: true,
     minPasswordLength: 8,
   },
+  socialProviders: {
+    discord: {
+      clientId: process.env.DISCORD_CLIENT_ID!,
+      clientSecret: process.env.DISCORD_CLIENT_SECRET!
+    },
+  },
   trustedOrigins: [
     'https://brii-and-co-rewards-lounge.vercel.app',
     ...(process.env.NODE_ENV === 'development'
