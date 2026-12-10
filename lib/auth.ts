@@ -15,6 +15,14 @@ export const auth = betterAuth({
     autoSignIn: true,
     minPasswordLength: 8,
   },
+  account: {
+    accountLinking: {
+      enabled: true,
+      trustedProviders: ['discord'],
+      allowDifferentEmails: true,
+      disableImplicitLinking: true,
+    },
+  },
   socialProviders: {
     discord: {
       clientId: process.env.DISCORD_CLIENT_ID!,
