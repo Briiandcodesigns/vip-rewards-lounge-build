@@ -15,7 +15,7 @@ async function handleConnect() {
   try {
     const result = await linkSocial({
       provider: 'discord',
-      callbackURL: '/',
+      callbackURL: '/api/discord/sync,
     })
 
   if (result.error) {
