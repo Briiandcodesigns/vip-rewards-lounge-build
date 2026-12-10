@@ -31,9 +31,8 @@ async function handleConnect() {
 return (
   <div>
     <Button onClick={handleConnect} disabled={pending}>
-      {pending ? 'connecting...' : 'Connect Discord'}
+      Connect Discord
     </Button>
-    {error && <p>{error</p>}
       </div>
       )
       }
