@@ -1,4 +1,4 @@
-import { headers } from 'next/headers
+import { headers } from 'next/headers'
 import { NextResponse } from 'next/server'
 import { and, eq } from 'drizzle-orm'
 import { auth } from '@/lib/auth'
@@ -35,7 +35,7 @@ try {
     .update(memberProfiles)
     .set({
       discordId: discordAccount.discordId,
-      discordVerfiedAt: new Date(),
+      discordVerifiedAt: new Date(),
       updatedAt: new Date(),
     })
   .where(eq(memberProfiles.userId, session.user.id))
