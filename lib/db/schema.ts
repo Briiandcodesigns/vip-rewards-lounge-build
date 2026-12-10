@@ -64,7 +64,7 @@ export const verification = pgTable('verification', {
 export type MemberRole = 'member' | 'moderator' | 'admin'
 export type MemberStatus = 'pending' | 'active' | 'suspended'
 export type ReviewStatus = 'pending' | 'approved' | 'rejected'
-export type TransactionType = 'quest_award' | 'redemption' | 'admin_adjustment'
+export type TransactionType = 'quest_award' | 'redemption' | 'admin_adjustment' | 'discord_message'
 export type RewardCategory =
   | 'invitation'
   | 'discount'
@@ -145,7 +145,7 @@ export const coinTransactions = pgTable('coin_transactions', {
   type: text('type').$type<TransactionType>().notNull(),
   description: text('description').notNull(),
   submissionId: integer('submissionId').unique(),
-  redemptionId: integer('redemptionId').unique(),
+  discordmessageId: text('discordmessageId').unique(),
   actorId: text('actorId'),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
 })
