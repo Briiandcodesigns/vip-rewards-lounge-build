@@ -15,7 +15,7 @@ import {
   getMemberStats,
   getMemberSubmissions,
 } from '@/lib/queries'
-
+import { DiscordConnectButton } from './discord-connect-button'
 export const metadata: Metadata = { title: 'Lounge' }
 
 export default async function DashboardPage() {
@@ -91,6 +91,7 @@ export default async function DashboardPage() {
             </div>
             <SubmitButton variant="outline">Save profile</SubmitButton>
           </ActionForm>
+          <DiscordConnectButton  />
         </section>
       </div>
 
