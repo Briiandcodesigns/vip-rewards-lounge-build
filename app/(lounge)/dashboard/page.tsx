@@ -15,7 +15,7 @@ import {
   getMemberStats,
   getMemberSubmissions,
 } from '@/lib/queries'
-import { DiscordConnectButton } from './discord-connect-button'
+import { DiscordConnectButton } from './discord-connect-button.tsx'
 export const metadata: Metadata = { title: 'Lounge' }
 
 export default async function DashboardPage() {
