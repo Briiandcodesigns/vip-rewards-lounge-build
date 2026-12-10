@@ -210,15 +210,14 @@ export async function verifyMember(
     if (target.status !== 'pending') {
       throw new UserError('Only pending members can be verified.')
     }
-    if (!target.discordUsername) {
-      throw new UserError('This member has not added a Discord username yet.')
+    if (!target.discordId || !target.discordVerifiedAt) {
+      throw new UserError('This member must connect their Discord account first.') 
     }
 
     await db
       .update(memberProfiles)
       .set({
         status: 'active',
-        discordVerifiedAt: new Date(),
         updatedAt: new Date(),
       })
       .where(
