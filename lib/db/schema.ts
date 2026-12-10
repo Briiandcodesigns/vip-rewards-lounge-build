@@ -145,7 +145,7 @@ export const coinTransactions = pgTable('coin_transactions', {
   type: text('type').$type<TransactionType>().notNull(),
   description: text('description').notNull(),
   submissionId: integer('submissionId').unique(),
-  discordmessageId: text('discordmessageId').unique(),
+  discordMessageId: text('discordMessageId').unique(),
   actorId: text('actorId'),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
 })
