@@ -91,7 +91,7 @@ export default async function DashboardPage() {
             </div>
             <SubmitButton variant="outline">Save profile</SubmitButton>
           </ActionForm>
-          <DiscordConnectButton  />
+          <DiscordConnectButton />
         </section>
       </div>
 
