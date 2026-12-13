@@ -1,3 +1,5 @@
+packages:
+- 'discord-bot'
 pmOnFail: ignore
 
 minimumReleaseAgeExclude:
