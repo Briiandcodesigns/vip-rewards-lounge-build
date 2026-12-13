@@ -25,12 +25,12 @@ export async function applyCoinChange(
     redemptionId?: number
     discordMessageId?: string
   },
-  ) {
+) {
   if (!Number.isInteger(entry.amount) || entry.amount === 0) {
     throw new LedgerError('Coin amount must be a non-zero whole number.')
   }
 
-const [profile] = await tx
+    const [profile] = await tx
   .select({
     balance: memberProfiles.balance,
     lifetimeEarned: memberProfiles.lifetimeEarned,
@@ -39,24 +39,24 @@ const [profile] = await tx
   .where(eq(memberProfiles.userId, entry.userId))
   .for('update')
 
-if (!profile) throw new LedgerError('Member not found.')
+  if (!profile) throw new LedgerError('Member not found.')
 
-const balanceAfter = profile.balance + entry.amount
+  const balanceAfter = profile.balance + entry.amount
   if (balanceAfter < 0) {
     throw new LedgerError('This member does not have enough coins.')
   }
 
-await tx
+  await tx
   .update(memberProfiles)
-  .set({
-    balance: balanceAfter,
-    lifetimeEarned: 
-    entry.amount > 0
-    ? profile.lifetimeEarned + entry.amount
-      : profile.lifetimeEarned,
-    updatedAt: new Date(),
+    .set({
+        balance: balanceAfter,
+      lifetimeEarned: 
+            entry.amount > 0
+           ? profile.lifetimeEarned + entry.amount
+              : profile.lifetimeEarned,
+      updatedAt: new Date(),
   })
-  .where(eq(memberProfiles.userId, entry.userId))
+    .where(eq(memberProfiles.userId, entry.userId))
   
   const [transaction] = await tx 
 .insert(coinTransactions) 
