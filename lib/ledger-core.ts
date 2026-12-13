@@ -3,7 +3,7 @@ import type { Tx } from './db'
 import {
   coinTransactions,
   memberProfiles,
-  type TranactionType,
+  type TransactionType,
 } from './db/schema'
 
 export class LedgerError extends Error {}
@@ -30,7 +30,7 @@ export async function applyCoinChange(
     throw new LedgerError('Coin amount must be a non-zero whole number.')
   }
 
-const {profile} = await tx
+const [profile] = await tx
   .select({
     balance: memberProfiles.balance,
     lifetimeEarned: memberProfiles.lifetimeEarned,
@@ -39,7 +39,7 @@ const {profile} = await tx
   .where(eq(memberProfiles.userId, entry.userId))
   .for('update')
 
-if (!profile) throw new LedgeError('Member not found.')
+if (!profile) throw new LedgerError('Member not found.')
 
 const balanceAfter = profile.balance + entry.amount
   if (balanceAfter < 0) {
@@ -58,7 +58,7 @@ await tx
   })
   .where(eq(memberProfiles.userId, entry.userId))
   
-  const [tranaction] = await tx 
+  const [transaction] = await tx 
 .insert(coinTransactions) 
 .values({
   userId: entry.userId,
