@@ -8,8 +8,8 @@
   },
   "dependencies": {
     "discord.js": "^14.19.3",
-    "dotenv": "^16.4.7"
-    "drizzle-orm": "^0.45.4"
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.45.4",
     "pg": "^8.23.1",
     "tsx": "^4.20.6"
   }
